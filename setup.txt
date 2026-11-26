@@ -1,0 +1,89 @@
+OPEN GENERATIVE AI ON WINDOWS
+=============================
+
+1. FIRST-TIME PROJECT SETUP
+
+Install Git and Node.js with npm. The project README lists Node.js 18+
+as its minimum. In PowerShell, run:
+
+    Set-Location 'D:\Github\Open-Generative-AI'
+    npm.cmd run setup
+
+Run setup once per fresh checkout. It initializes the Git submodules,
+installs npm dependencies, and builds the workspace packages.
+
+2. START THE DESKTOP APP
+
+    npm.cmd run electron:dev
+
+Open Blog to Short in the desktop app. If the app was open during a
+rebuild, save or copy any draft edits before closing and reopening it.
+
+3. SET UP BLOG TO SHORT
+
+Ollama writes the script. Start Ollama, then check that your model is
+installed:
+
+    ollama list
+
+On this PC, select qwen3:4b in Blog to Short. On a fresh Ollama install,
+download it once with:
+
+    ollama pull qwen3:4b
+
+Kokoro generates the narration locally. It is already installed on
+this PC. For a fresh machine, run the following once from the project
+folder with Python 3.12 available:
+
+    .\scripts\setup-blog-short-kokoro.ps1
+
+FFmpeg renders the video and captions. If ffmpeg is available on PATH,
+the app can use it directly. On this PC, you can use the copy installed
+with Kdenlive. Set this before launching the app in the same window:
+
+    $env:BLOG_SHORT_FFMPEG = 'C:\Program Files\Kdenlive\bin\ffmpeg.exe'
+    npm.cmd run electron:dev
+
+Paste a blog URL or the article text. Choose the Ollama model and
+click Generate Short. To edit before rendering, click Write script
+only, edit the scenes, then choose Render Short and Save MP4.
+
+Motion graphics, Ollama, Kokoro, and FFmpeg use no API credits.
+The first-time downloads and loading a blog URL require internet.
+Paste the article text to work offline once the tools are installed.
+
+4. OPTIONAL LOCAL AI VIDEO CLIPS
+
+Motion graphics work without Wan2GP. Generating footage for a scene
+requires a local Wan2GP installation and a compatible dedicated GPU.
+The Intel HD 4600 detected on this PC is unlikely to be suitable.
+
+On a suitable machine, follow the Wan2GP Windows installation guide:
+
+    https://github.com/deepbeepmeep/Wan2GP
+
+In the desktop app, go to Settings > Local Models > Wan2GP. Select your
+local Wan2GP folder, save it, and click Check. Then in Blog to Short:
+
+    1. Click Write script only.
+    2. Click Refresh local video models.
+    3. Open Optional AI clip on a scene and choose its local video model.
+    4. Click Generate local clip, or choose a model for each missing
+       scene and click Generate missing local clips.
+    5. Preview the clips, then click Render Short and Save MP4.
+
+Wan2GP may download model weights on first use. Choose Use motion
+graphics for any scene you want to render without a generated clip.
+
+5. OPTIONAL LOCAL IMAGE STUDIO
+
+In Settings > Local Models, install the sd.cpp engine and download an
+image model such as Dreamshaper 8 or Realistic Vision v5.1. In Image
+Studio, enable Local and select the downloaded model.
+
+6. BROWSER VERSION
+
+    npm.cmd run dev
+
+Open http://localhost:3000. Blog to Short is available in the Windows
+desktop app.

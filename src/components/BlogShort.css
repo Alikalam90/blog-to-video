@@ -1,0 +1,23 @@
+.blog-short { height: 100%; overflow: auto; color: #eef5fa; background: #101820; }
+.blog-short-main { max-width: 1100px; margin: auto; padding: 32px; }
+.blog-short h1 { font-size: 36px; font-weight: 700; margin-bottom: 24px; }
+.blog-short-columns { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 32px; align-items: start; }
+.blog-short-editor { min-width: 0; }
+.blog-short label { display: grid; gap: 6px; margin-block: 12px 8px; font-size: 14px; }
+.blog-short :is(input, textarea, select) { width: 100%; border-radius: 8px; border: 1px solid #465768; background: #192630; padding: 9px 12px; }
+.blog-short button { border: 1px solid #516779; background: #223341; border-radius: 8px; padding: 8px 12px; margin: 3px 5px 3px 0; font-size: 14px; }
+.blog-short button.blog-short-primary { background: #a7ecd5; color: #09261e; font-weight: 700; border-color: #a7ecd5; }
+.blog-short button:disabled { opacity: .45; cursor: default; }
+.blog-short fieldset { margin-top: 16px; border: 1px solid #465768; border-radius: 10px; padding: 0 14px 12px; min-width: 0; }
+.blog-short legend { padding: 0 6px; font-weight: 700; }
+.blog-short details { margin-top: 9px; font-size: 14px; }
+.blog-short summary { cursor: pointer; }
+.blog-short-scene-preview { display: block; max-width: 100%; max-height: 280px; margin-top: 10px; }
+.blog-short-output { position: sticky; top: 16px; }
+.blog-short-preview { aspect-ratio: 9 / 16; max-height: 62vh; margin: auto; border: 1px solid #465768; border-radius: 14px; overflow: hidden; background: #0c1116; display: grid; place-items: center; color: #adc0cd; }
+.blog-short-preview video { width: 100%; height: 100%; object-fit: contain; }
+.blog-short-actions { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.blog-short-status { position: sticky; bottom: 0; margin-top: 14px; padding: 8px 0; background: #101820; color: #adc0cd; min-height: 36px; }
+.blog-short-status.is-error { color: #ffb6aa; }
+@media (max-width: 820px) { .blog-short-columns { grid-template-columns: 1fr; } .blog-short-output { position: static; } }
+.blog-short [hidden] { display: none; }
